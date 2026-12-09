@@ -20,12 +20,12 @@ El APK **no** se guarda en el repositorio: se publica en [Releases](https://gith
 
 ## Publicar una versión nueva del APK
 
-1. En `smarttank-app`, sube `version:` en `pubspec.yaml` (p. ej. `1.0.2+3`) y compila:
+1. En `smarttank-app`, sube `version:` en `pubspec.yaml` (p. ej. `1.0.3+4`) y compila:
    `flutter build apk --release --target-platform android-arm,android-arm64`
 2. Crea la release adjuntando el APK con el nombre exacto `SmartTank.apk`:
    ```
    cp build/app/outputs/flutter-apk/app-release.apk SmartTank.apk
-   gh release create v1.0.2 SmartTank.apk -R OscarFabianAnguchoVega242005/SMARTTANK-Descarga --title "SmartTank 1.0.2" --notes "Qué cambió"
+   gh release create v1.0.3 SmartTank.apk -R OscarFabianAnguchoVega242005/SMARTTANK-Descarga --title "SmartTank 1.0.3" --notes "Qué cambió"
    ```
    (o desde la web: *Releases → Draft a new release*, arrastrando `SmartTank.apk`).
 3. Listo. La página y el botón de descarga toman la release nueva solos; no hay que hacer commit.
