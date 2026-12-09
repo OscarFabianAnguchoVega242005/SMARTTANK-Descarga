@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Te compartieron un tanque · SmartTank</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#030a12">
+<meta property="og:title" content="Te compartieron un tanque en SmartTank">
+<meta property="og:description" content="Ábrelo en la app SmartTank para ver cuánta agua tiene.">
+<meta property="og:image" content="/img/icon-512.png">
+<link rel="icon" href="/img/icon-192.png">
+<style>
+:root{--bg:#030a12;--card:#0a1826;--line:#16304a;--text:#e6f4ff;--muted:#89a9c3;--neon:#00ffaa;--cyan:#00d4ff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:grid;place-items:center;padding:24px;line-height:1.55}
+.card{width:min(440px,100%);background:var(--card);border:1px solid var(--line);border-radius:22px;padding:32px 26px;text-align:center}
+img{width:72px;height:72px;border-radius:18px;margin:0 auto 18px;display:block}
+h1{font-size:24px;margin-bottom:8px}
+p{color:var(--muted)}
+.btn{display:block;width:100%;margin-top:22px;padding:15px;border-radius:14px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer}
+.pri{background:linear-gradient(135deg,var(--neon),var(--cyan));color:#022}
+.sec{background:transparent;color:var(--text);border:1px solid var(--line);margin-top:12px}
+ol{text-align:left;color:var(--muted);margin:22px 0 0 20px;font-size:14px}
+ol li{margin:6px 0}
+b{color:var(--text)}
+</style>
+</head>
+<body>
+<main class="card">
+  <img src="/img/icon-192.png" alt="SmartTank">
+  <h1>Te compartieron un tanque</h1>
+  <p>Ábrelo en la app SmartTank para ver cuánta agua tiene, en tiempo real.</p>
+  <a id="abrir" class="btn pri" href="#">Abrir en la app</a>
+  <a class="btn sec" href="/">¿No tienes la app? Descárgala</a>
+  <ol>
+    <li>Instala SmartTank e inicia sesión.</li>
+    <li>Vuelve a este enlace y toca <b>Abrir en la app</b>.</li>
+    <li>Si no se abre: en la app toca el menú <b>⋮ → Abrir enlace compartido</b> y pega este enlace.</li>
+  </ol>
+</main>
+<script>
+// La app abre los enlaces https://…/compartir/… directamente; desde el
+// navegador se usa un "intent" de Android que, sin la app, va a la descarga.
+var url = location.href.split('#')[0];
+var dest = 'intent://' + location.host + location.pathname +
+  '#Intent;scheme=https;package=com.example.smarttank_app;S.browser_fallback_url=' +
+  encodeURIComponent(location.origin + '/') + ';end';
+document.getElementById('abrir').href = /Android/i.test(navigator.userAgent) ? dest : '/';
+</script>
+</body>
+</html>

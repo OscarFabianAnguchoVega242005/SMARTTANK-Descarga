@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.example.smarttank_app",
+    "sha256_cert_fingerprints": ["7B:29:5A:74:DA:A0:E4:B0:26:17:84:91:4E:74:DA:F4:3A:3C:2E:9A:B6:D9:05:58:0A:37:30:4F:DD:1F:DF:9D"]
+  }
+}]

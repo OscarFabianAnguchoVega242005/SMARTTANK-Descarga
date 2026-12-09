@@ -1,7 +1,41 @@
 {
-  "rewrites": [{ "source": "/descargar", "destination": "/api/descargar" }],
+  "rewrites": [
+    {
+      "source": "/descargar",
+      "destination": "/api/descargar"
+    },
+    {
+      "source": "/compartir/:token",
+      "destination": "/compartir.html"
+    }
+  ],
   "headers": [
-    { "source": "/", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] },
-    { "source": "/index.html", "headers": [{ "key": "Cache-Control", "value": "no-cache" }] }
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/assetlinks.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    }
   ]
 }
