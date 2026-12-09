@@ -237,7 +237,7 @@ footer b{color:var(--text)}
       <a href="#funciones">Funciones</a>
       <a href="#instalar">Instalar</a>
     </div>
-    <a class="btn btn-sm nav-dl" href="SmartTank.apk" download="SmartTank.apk" data-dl>
+    <a class="btn btn-sm nav-dl" href="/descargar" download="SmartTank.apk" data-dl>
       <svg width="18" height="18"><use href="#i-dl"/></svg><span>Descargar</span>
     </a>
   </div>
@@ -252,7 +252,7 @@ footer b{color:var(--text)}
       <h1>Sabe cuánta agua tienes, <span class="grad">sin subir al techo.</span></h1>
       <p class="lead">SmartTank mide el nivel de tus tanques con un sensor ultrasónico y un ESP32, y te lo muestra en tiempo real en tu celular. Recibe alertas antes de quedarte sin agua.</p>
       <div class="cta">
-        <a class="btn btn-dl" href="SmartTank.apk" download="SmartTank.apk" data-dl>
+        <a class="btn btn-dl" href="/descargar" download="SmartTank.apk" data-dl>
           <svg width="30" height="30"><use href="#i-android"/></svg>
           <span><small>Descargar para</small><b>Android (APK)</b></span>
         </a>
@@ -398,7 +398,7 @@ footer b{color:var(--text)}
       <img src="img/icon-192.png" alt="Ícono de SmartTank" width="110" height="110">
       <h3>SmartTank para Android</h3>
       <p>Monitoreo inteligente del nivel de agua</p>
-      <a class="btn btn-dl" href="SmartTank.apk" download="SmartTank.apk" data-dl>
+      <a class="btn btn-dl" href="/descargar" download="SmartTank.apk" data-dl>
         <svg width="26" height="26"><use href="#i-dl"/></svg>
         <span><small>Versión <span data-version></span> · <span data-size></span></small><b>Descargar APK</b></span>
       </a>
@@ -431,11 +431,31 @@ footer b{color:var(--text)}
 <div class="toast" id="toast" role="status" aria-live="polite"><svg width="22" height="22"><use href="#i-check"/></svg><span>Descarga iniciada. Abre <b>SmartTank.apk</b> cuando termine.</span></div>
 
 <script>
-/* ── Datos del APK publicado: actualízalos al subir una versión nueva ── */
-const APK = { version: "1.0.0", tamanoMB: 33 };
+/* ── Versión y tamaño del APK: se leen de la última release de GitHub ──
+   El botón descarga desde /descargar (api/descargar.mjs), que entrega el
+   SmartTank.apk de la última release. Para publicar una versión nueva basta
+   con crear una release con el APK adjunto; no hay que tocar esta página.
+   Si GitHub no responde (límite de 60 consultas/hora por IP), se muestran
+   los valores de respaldo. */
+const RESPALDO = { version: "1.0.1", tamanoMB: 33 };
+const RELEASE_API = "https://api.github.com/repos/OscarFabianAnguchoVega242005/SMARTTANK-Descarga/releases/latest";
 
-document.querySelectorAll('[data-version]').forEach(e => e.textContent = APK.version);
-document.querySelectorAll('[data-size]').forEach(e => e.textContent = APK.tamanoMB + ' MB');
+function pintarApk(version, mb) {
+  document.querySelectorAll('[data-version]').forEach(e => e.textContent = version);
+  document.querySelectorAll('[data-size]').forEach(e => e.textContent = mb + ' MB');
+}
+pintarApk(RESPALDO.version, RESPALDO.tamanoMB);
+fetch(RELEASE_API, { headers: { Accept: 'application/vnd.github+json' } })
+  .then(r => r.ok ? r.json() : null)
+  .then(r => {
+    if (!r) return;
+    // El título "SmartTank X.Y.Z" lo sincroniza GitHub Actions con el manifiesto del APK.
+    const m = String(r.name || '').match(/(?:^|\s)v?(\d+(?:\.\d+){1,3})\s*$/i);
+    const version = m ? m[1] : String(r.tag_name || '').replace(/^[vV]/, '').trim();
+    const asset = (r.assets || []).find(a => a.name === 'SmartTank.apk');
+    if (version) pintarApk(version, asset && asset.size ? Math.max(1, Math.round(asset.size / 1e6)) : RESPALDO.tamanoMB);
+  })
+  .catch(() => {});
 
 // Aviso en computadores (la descarga igual funciona).
 if (!/android/i.test(navigator.userAgent) && !/iphone|ipad/i.test(navigator.userAgent)) {
